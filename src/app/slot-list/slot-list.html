@@ -1,0 +1,21 @@
+@if (views().length === 0) {
+  <p class="muted">No slots to show.</p>
+} @else {
+  <ul class="slots">
+    @for (view of views(); track view.slot.start) {
+      <li>
+        <button
+          type="button"
+          class="slot"
+          [class.is-selected]="view.selected"
+          [attr.aria-pressed]="view.selected"
+          [disabled]="!view.pickable && !view.selected"
+          (click)="pick.emit(view.slot.start)"
+        >
+          <span class="slot-time">{{ view.label }}</span>
+          <span class="slot-state">{{ view.state }}</span>
+        </button>
+      </li>
+    }
+  </ul>
+}

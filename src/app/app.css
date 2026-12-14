@@ -1,0 +1,39 @@
+.skip-link {
+  position: absolute;
+  left: 0.5rem;
+  top: -4rem;
+  padding: 0.5rem 0.75rem;
+  background: #ffffff;
+  color: #17211c;
+  border: 2px solid #17211c;
+  border-radius: 4px;
+}
+
+.skip-link:focus {
+  top: 0.5rem;
+}
+
+.site-header {
+  background: #1d5b43;
+  color: #ffffff;
+  padding: 1.25rem 1rem;
+}
+
+.site-header h1 {
+  margin: 0 0 0.25rem;
+  font-size: 1.75rem;
+}
+
+.site-header p {
+  margin: 0;
+}
+
+.site-footer {
+  padding: 1rem;
+  color: #3f4a44;
+  font-size: 0.9rem;
+}
+
+.site-footer p {
+  margin: 0;
+}

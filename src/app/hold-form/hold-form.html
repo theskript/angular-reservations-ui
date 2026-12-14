@@ -1,0 +1,61 @@
+<form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+  <p class="selected-slot" id="selected-slot">
+    @if (slotLabel(); as label) {
+      Selected slot: <strong>{{ label }}</strong>
+    } @else {
+      No slot selected yet.
+    }
+  </p>
+
+  @if (summary().length > 0) {
+    <div class="summary" role="alert">
+      <p>Please fix {{ summary().length }} {{ summary().length === 1 ? 'problem' : 'problems' }} before holding a slot:</p>
+      <ul>
+        @for (item of summary(); track item) {
+          <li>{{ item }}</li>
+        }
+      </ul>
+    </div>
+  }
+
+  <div class="field">
+    <label for="hold-name">Name</label>
+    <input
+      #nameInput
+      id="hold-name"
+      type="text"
+      formControlName="name"
+      autocomplete="name"
+      aria-required="true"
+      [attr.aria-invalid]="messages().name ? 'true' : null"
+      [attr.aria-describedby]="messages().name ? 'hold-name-error' : null"
+      (input)="refresh()"
+      (blur)="refresh()"
+    />
+    @if (messages().name; as message) {
+      <p class="error" id="hold-name-error">{{ message }}</p>
+    }
+  </div>
+
+  <div class="field">
+    <label for="hold-email">Email</label>
+    <input
+      #emailInput
+      id="hold-email"
+      type="email"
+      formControlName="email"
+      autocomplete="email"
+      aria-required="true"
+      [attr.aria-invalid]="emailText() ? 'true' : null"
+      [attr.aria-describedby]="emailDescribedBy()"
+      (input)="refresh()"
+      (blur)="refresh()"
+    />
+    <p class="hint" id="hold-email-hint">Used as the booking reference. Both fields are required.</p>
+    @if (emailText(); as message) {
+      <p class="error" id="hold-email-error">{{ message }}</p>
+    }
+  </div>
+
+  <button type="submit" [disabled]="busy()">Hold this slot</button>
+</form>

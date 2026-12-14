@@ -1,0 +1,53 @@
+@if (rows().length === 0) {
+  <p class="muted">You have no holds yet. Pick a slot and hold it.</p>
+} @else {
+  <ul class="holds">
+    @for (row of rows(); track row.reservation.id) {
+      <li class="hold" [attr.data-status]="row.status">
+        <p class="hold-title">
+          <strong>{{ row.slot }}</strong>
+          <span class="muted">{{ row.resource }}</span>
+        </p>
+        <p class="hold-status">
+          <span class="badge">{{ row.statusLabel }}</span>
+          @if (row.countdown) {
+            <span class="countdown">{{ row.countdown }}</span>
+          }
+        </p>
+        <div class="actions">
+          @if (row.status === 'held' || row.status === 'expired') {
+            <button
+              type="button"
+              [disabled]="busy() || row.status === 'expired'"
+              [attr.aria-label]="'Confirm hold for ' + row.slot"
+              (click)="confirmHold.emit(row.reservation.id)"
+            >
+              Confirm
+            </button>
+          }
+          @if (row.status === 'held' || row.status === 'confirmed') {
+            <button
+              type="button"
+              class="secondary"
+              [disabled]="busy()"
+              [attr.aria-label]="'Cancel booking for ' + row.slot"
+              (click)="cancelHold.emit(row.reservation.id)"
+            >
+              Cancel
+            </button>
+          }
+          @if (row.status === 'cancelled' || row.status === 'expired') {
+            <button
+              type="button"
+              class="secondary"
+              [attr.aria-label]="'Remove ' + row.slot + ' from the list'"
+              (click)="dismissHold.emit(row.reservation.id)"
+            >
+              Remove
+            </button>
+          }
+        </div>
+      </li>
+    }
+  </ul>
+}

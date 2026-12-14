@@ -1,0 +1,65 @@
+<div class="notice" [attr.data-kind]="store.notice().kind" [class.is-empty]="!store.notice().text">
+  <p class="notice-text" role="status" aria-live="polite">
+    @if (store.notice().text) {
+      <strong>{{ noticeLabel() }}:</strong> {{ store.notice().text }}
+    }
+  </p>
+  @if (store.canRetry()) {
+    <button type="button" [disabled]="store.busy()" (click)="store.retryHold()">Retry</button>
+  }
+</div>
+
+<div class="layout">
+  <div class="column">
+    <section aria-labelledby="slots-heading">
+      <h2 id="slots-heading">Pick a slot</h2>
+      <div class="controls">
+        <div class="field">
+          <label for="resource">Resource</label>
+          <select id="resource" (change)="onResource($event)">
+            @for (resource of store.resources(); track resource.id) {
+              <option [value]="resource.id" [selected]="resource.id === store.resourceId()">{{ resource.name }}</option>
+            }
+          </select>
+        </div>
+        <div class="field">
+          <label for="date">Date (UTC)</label>
+          <input id="date" type="date" [value]="store.date()" [attr.min]="today()" (change)="onDate($event)" />
+        </div>
+        <button type="button" class="secondary" (click)="store.reloadSlots()">Refresh slots</button>
+      </div>
+      @if (store.slotsLoading()) {
+        <p class="muted">Loading slots...</p>
+      }
+      <app-slot-list
+        [slots]="store.slots()"
+        [selected]="store.selectedStart()"
+        [now]="store.now()"
+        (pick)="store.selectSlot($event)"
+      />
+    </section>
+
+    <section aria-labelledby="form-heading">
+      <h2 id="form-heading">Your details</h2>
+      <app-hold-form
+        [slotLabel]="store.selectedLabel()"
+        [busy]="store.busy()"
+        [serverErrors]="store.fieldErrors()"
+        (holdRequested)="store.hold($event)"
+      />
+    </section>
+  </div>
+
+  <section class="column" aria-labelledby="holds-heading">
+    <h2 id="holds-heading">Your holds</h2>
+    <app-holds-panel
+      [holds]="store.holds()"
+      [resources]="store.resources()"
+      [now]="store.now()"
+      [busy]="store.busy()"
+      (confirmHold)="store.confirm($event)"
+      (cancelHold)="store.cancel($event)"
+      (dismissHold)="store.dismiss($event)"
+    />
+  </section>
+</div>
